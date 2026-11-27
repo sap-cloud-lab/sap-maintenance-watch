@@ -41,6 +41,18 @@ const trackedSources = [
     extractor: extract2608GuidanceFingerprint,
   },
   {
+    id: "sap-tdr-schedule-for-customers",
+    title: "SAP Test Data Refresh schedule for customers",
+    url: "https://www.sap.com/documents/2023/08/d0ed9630-837e-0010-bca6-c68f7e60039b.html",
+    extractor: extractCleanTextFingerprint,
+  },
+  {
+    id: "sap-help-whats-new-config",
+    title: "SAP What's New Viewer levels (S/4HANA Cloud Public Edition)",
+    url: "https://help.sap.com/http.svc/whatsnewconfig?loio=7d3d11840a6543329e72391cf4d48e2d&version=1&language=en-US&state=PRODUCTION",
+    extractor: extractWhatsNewLevelsFingerprint,
+  },
+  {
     id: "sap-for-me-note-3646210-login-gate",
     title: "SAP for Me note 3646210 login gate",
     url: "https://me.sap.com/notes/3646210",
@@ -61,6 +73,11 @@ const records = [];
 for (const source of trackedSources) {
   const result = await checkSource(source);
   const previous = previousSources.get(source.id);
+  // A source that did not answer (network error, 403, 5xx) is noise, not a change: keep the last good fingerprint.
+  if (/^(error|http-error)/.test(result.status) && previous?.fingerprintSha256) {
+    result.fingerprintSha256 = previous.fingerprintSha256;
+    result.fingerprintMethod = `${previous.fingerprintMethod || "previous"} (kept, source unreachable this run)`;
+  }
   const fingerprintChanged = previous?.fingerprintSha256 && previous.fingerprintSha256 !== result.fingerprintSha256;
   const initialized = !previous?.fingerprintSha256;
 
@@ -204,7 +221,7 @@ async function fetchWithTimeout(url, timeoutMs = 45000) {
         signal: controller.signal,
         headers: {
           "accept": "text/html,application/xhtml+xml,application/xml,application/json;q=0.9,*/*;q=0.8",
-          "user-agent": "sap-maintenance-watch/1.0 (+https://sap-cloud-lab.github.io/sap-maintenance-watch/)",
+          "user-agent": "Mozilla/5.0 (compatible; sap-maintenance-watch/2.0; +https://sap-cloud-lab.github.io/sap-maintenance-watch/)",
         },
       });
       const text = await response.text();
@@ -355,6 +372,20 @@ function extractRelevantRssFingerprint(xml) {
     fingerprintSha256: sha256(JSON.stringify(items)),
     fingerprintMethod: "Relevant RSS items: title, link, pubDate, and description hash",
   };
+}
+
+function extractWhatsNewLevelsFingerprint(text) {
+  try {
+    const parsed = JSON.parse(text);
+    const version = (parsed.data?.structureConfig || []).find((c) => c.columnId === "Version");
+    const levels = version?.queryValue || [];
+    return {
+      fingerprintSha256: sha256(JSON.stringify(levels)),
+      fingerprintMethod: "List of What's New version levels",
+    };
+  } catch {
+    return extractCleanTextFingerprint(text);
+  }
 }
 
 function extractSapHelpSearchFingerprint(text) {

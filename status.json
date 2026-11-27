@@ -1,0 +1,177 @@
+{
+  "checkedAt": "2026-11-27T14:30:37.640Z",
+  "checkedAtSydney": "2026-11-28T01:30",
+  "runUrl": null,
+  "steps": {
+    "whatsnew": "success",
+    "sources": "success"
+  },
+  "whatsnew": {
+    "fetchedAt": "2026-11-22T19:33:39.738Z",
+    "entries": 2076,
+    "levels": [
+      {
+        "version": "2608.3 (HFC6)",
+        "count": 109,
+        "validAsOf": "2026-10-29"
+      },
+      {
+        "version": "2608.2 (HFC5)",
+        "count": 120,
+        "validAsOf": "2026-10-08"
+      },
+      {
+        "version": "2608.1 (HFC4)",
+        "count": 67,
+        "validAsOf": "2026-09-10"
+      },
+      {
+        "version": "2608 (HFC3)",
+        "count": 5,
+        "validAsOf": "2026-07-15"
+      },
+      {
+        "version": "2608",
+        "count": 707,
+        "validAsOf": "2026-07-15"
+      },
+      {
+        "version": "2602.4 (HFC14)",
+        "count": 5,
+        "validAsOf": "2026-06-11"
+      },
+      {
+        "version": "2602.4 (HFC13)",
+        "count": 2,
+        "validAsOf": "2026-06-11"
+      },
+      {
+        "version": "2602.4 (HFC12)",
+        "count": 45,
+        "validAsOf": "2026-06-11"
+      },
+      {
+        "version": "2602.3 (HFC11)",
+        "count": 1,
+        "validAsOf": "2026-05-13"
+      },
+      {
+        "version": "2602.3 (HFC10)",
+        "count": 84,
+        "validAsOf": "2026-05-13"
+      },
+      {
+        "version": "2602.2 (HFC9)",
+        "count": 1,
+        "validAsOf": "2026-04-16"
+      },
+      {
+        "version": "2602.2 (HFC8)",
+        "count": 89,
+        "validAsOf": "2026-04-16"
+      },
+      {
+        "version": "2602.1 (HFC7)",
+        "count": 4,
+        "validAsOf": "2026-03-12"
+      },
+      {
+        "version": "2602.1 (HFC6)",
+        "count": 162,
+        "validAsOf": "2026-03-12"
+      },
+      {
+        "version": "2602 (HFC5)",
+        "count": 1,
+        "validAsOf": "2026-01-16"
+      },
+      {
+        "version": "2602 (HFC4)",
+        "count": 8,
+        "validAsOf": "2026-01-16"
+      },
+      {
+        "version": "2602 (HFC3)",
+        "count": 4,
+        "validAsOf": "2026-01-16"
+      },
+      {
+        "version": "2602",
+        "count": 662,
+        "validAsOf": "2026-01-14"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "sap-help-extensibility-explorer",
+      "title": "sap-help-extensibility-explorer",
+      "status": "reachable",
+      "httpStatus": 200,
+      "changed": false,
+      "lastChangedAt": null
+    },
+    {
+      "id": "sap-community-erp-rss-relevant-items",
+      "title": "sap-community-erp-rss-relevant-items",
+      "status": "reachable",
+      "httpStatus": 200,
+      "changed": true,
+      "lastChangedAt": null
+    },
+    {
+      "id": "sap-help-2602-hfc12-search",
+      "title": "sap-help-2602-hfc12-search",
+      "status": "reachable",
+      "httpStatus": 200,
+      "changed": true,
+      "lastChangedAt": null
+    },
+    {
+      "id": "sap-community-2608-upgrade-guidance",
+      "title": "sap-community-2608-upgrade-guidance",
+      "status": "http-error-with-body",
+      "httpStatus": 403,
+      "changed": false,
+      "lastChangedAt": null
+    },
+    {
+      "id": "sap-tdr-schedule-for-customers",
+      "title": "sap-tdr-schedule-for-customers",
+      "status": "reachable",
+      "httpStatus": 200,
+      "changed": false,
+      "lastChangedAt": null
+    },
+    {
+      "id": "sap-help-whats-new-config",
+      "title": "sap-help-whats-new-config",
+      "status": "reachable",
+      "httpStatus": 200,
+      "changed": false,
+      "lastChangedAt": null
+    },
+    {
+      "id": "sap-for-me-note-3646210-login-gate",
+      "title": "sap-for-me-note-3646210-login-gate",
+      "status": "reachable",
+      "httpStatus": 200,
+      "changed": false,
+      "lastChangedAt": null
+    }
+  ],
+  "changesThisRun": [
+    {
+      "id": "sap-community-erp-rss-relevant-items",
+      "title": "SAP ERP Blog Posts by SAP RSS relevant items"
+    },
+    {
+      "id": "sap-help-2602-hfc12-search",
+      "title": "SAP Help 2602.4 / HFC12 search"
+    },
+    {
+      "id": "sap-for-me-secret-configuration",
+      "title": "SAP for Me secret configuration changed"
+    }
+  ]
+}

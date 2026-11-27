@@ -1,21 +1,14 @@
 name: Refresh SAP Watch Sources
 
+# Runs once a day. GitHub schedules are UTC and fire late by minutes to hours, so there is
+# deliberately no "is it 07:00 in Sydney" gate: whatever time the run starts, it does the work.
+# 20:00 UTC is 06:00 AEST / 07:00 AEDT. status.json changes on every run, so the repository
+# always has a recent commit and GitHub does not disable the schedule for inactivity again.
+
 on:
   workflow_dispatch:
-    inputs:
-      record_no_change_check:
-        description: "Record a check even when no source changed"
-        required: false
-        default: "false"
-        type: choice
-        options:
-          - "false"
-          - "true"
   schedule:
-    # GitHub cron is UTC. Running at both possible UTC offsets lets the
-    # workflow honor 7:00 AM Australia/Sydney across daylight saving changes.
     - cron: "0 20 * * *"
-    - cron: "0 21 * * *"
 
 permissions:
   contents: write
@@ -29,71 +22,61 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    outputs:
-      changed: ${{ steps.commit.outputs.changed }}
-      should_run: ${{ steps.time_gate.outputs.should_run }}
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Check Sydney run time
-        id: time_gate
-        run: |
-          if [ "${{ github.event_name }}" != "schedule" ]; then
-            echo "should_run=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
-          hour=$(TZ=Australia/Sydney date +%H)
-          if [ "$hour" = "07" ]; then
-            echo "should_run=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "should_run=false" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Check out repository
-        if: steps.time_gate.outputs.should_run == 'true'
         uses: actions/checkout@v4
 
       - name: Set up Node.js
-        if: steps.time_gate.outputs.should_run == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: "20"
 
-      - name: Check SAP watch sources
-        if: steps.time_gate.outputs.should_run == 'true'
+      - name: Pull SAP What's New entries (functional changes per hotfix level)
+        id: whatsnew
+        continue-on-error: true
+        run: node scripts/fetch-whatsnew.mjs
+
+      - name: Check the other SAP sources for changes
+        id: sources
+        continue-on-error: true
         run: node scripts/check-sap-watch.mjs
         env:
-          SAP_SUSER_ID: ${{ secrets.SAP_SUSER_ID }}
-          SAP_SUSER_PASSWORD: ${{ secrets.SAP_SUSER_PASSWORD }}
-          RECORD_NO_CHANGE_CHECKS: ${{ github.event_name == 'workflow_dispatch' && inputs.record_no_change_check == 'true' }}
+          RECORD_NO_CHANGE_CHECKS: "false"
 
-      - name: Commit changed watch state
+      - name: Write status.json for the site
+        run: node scripts/write-status.mjs
+        env:
+          WHATSNEW_OUTCOME: ${{ steps.whatsnew.outcome }}
+          SOURCES_OUTCOME: ${{ steps.sources.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+      - name: Commit the refreshed data
         id: commit
-        if: steps.time_gate.outputs.should_run == 'true'
         run: |
-          if git diff --quiet -- source-state.json data.js; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add source-state.json data.js
-          git commit -m "Refresh SAP watch source state"
-          git push
-          echo "changed=true" >> "$GITHUB_OUTPUT"
+          git add status.json whatsnew.json source-state.json data.js
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Daily SAP watch refresh"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Set up Pages
-        if: steps.commit.outputs.changed == 'true'
         uses: actions/configure-pages@v5
         with:
           enablement: true
 
       - name: Upload static site
-        if: steps.commit.outputs.changed == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
 
       - name: Deploy to GitHub Pages
-        if: steps.commit.outputs.changed == 'true'
+        id: deployment
         uses: actions/deploy-pages@v4

@@ -1,253 +1,234 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>SAP S/4HANA Cloud Maintenance Watch</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <header class="topbar">
-      <a class="brand" href="#schedule" aria-label="SAP S/4HANA Cloud Maintenance Watch home">
-        <span class="sap-mark">SAP</span>
-        <span>
-          <strong>S/4HANA Cloud</strong>
-          <small>Maintenance Watch</small>
-        </span>
-      </a>
-      <nav aria-label="Page sections">
-        <a href="#schedule">Schedule</a>
-        <a href="#sources">Sources</a>
-        <a href="#calendar">Calendar</a>
-      </nav>
-      <a class="manual-refresh-link" href="https://github.com/sap-cloud-lab/sap-maintenance-watch/actions/workflows/refresh-sap-watch.yml" target="_blank" rel="noreferrer">
-        Manual refresh
-      </a>
-      <a class="outlook-link" href="https://outlook.office365.com/calendar/" target="_blank" rel="noreferrer">
-        Open Outlook
-      </a>
-      <a
-        class="calendar-download"
-        href="SAP-S4HANA-Cloud-Maintenance-Watch.ics"
-        download="SAP-S4HANA-Cloud-Maintenance-Watch.ics"
-        aria-label="Download SAP maintenance watch ICS calendar file"
-      >
-        Download .ics
-      </a>
-    </header>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAP S/4HANA Cloud Maintenance Watch</title>
+<meta name="description" content="Maintenance windows, hotfix corrections and Test Data Refresh schedule for SAP S/4HANA Cloud Public Edition, in SAP's calendar layout.">
+<link rel="icon" href="assets/sap-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <a class="logo" href="#watch" aria-label="SAP S/4HANA Cloud Maintenance Watch">
+      <svg viewBox="0 0 412.38 204" aria-hidden="true"><defs><linearGradient id="sapg" x1="206.19" y1="0" x2="206.19" y2="204" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00b1eb"/><stop offset=".212" stop-color="#009ad9"/><stop offset=".519" stop-color="#007fc4"/><stop offset=".792" stop-color="#006eb8"/><stop offset="1" stop-color="#0069b4"/></linearGradient></defs><polyline fill="url(#sapg)" points="0 204 208.413 204 412.38 0 0 0 0 204"/><path fill="#fff" fill-rule="evenodd" d="m244.727,38.359l-40.593-.025v96.518l-35.46-96.518h-35.16l-30.277,80.716c-3.224-20.352-24.277-27.38-40.84-32.649-10.937-3.512-22.541-8.678-22.434-14.387.091-4.687,6.225-9.04,18.377-8.385,8.17.433,15.373,1.092,29.71,8.006l14.102-24.557c-13.088-6.658-31.169-10.867-45.985-10.883h-.086c-17.277,0-31.677,5.598-40.602,14.824-6.221,6.443-9.572,14.626-9.712,23.679-.227,12.454,4.341,21.292,13.938,28.338,8.104,5.944,18.468,9.794,27.603,12.626,11.27,3.492,20.467,6.526,20.36,13.002-.083,2.355-.977,4.552-2.671,6.337-2.807,2.897-7.124,3.986-13.084,4.098-11.497.243-20.026-1.559-33.61-9.585l-12.536,24.903c13.546,7.705,29.586,12.223,45.952,12.223l2.106-.024c14.247-.256,25.745-4.316,34.929-11.712.527-.416,1.001-.845,1.488-1.277l-4.073,10.874h36.875l6.189-18.822c6.477,2.214,13.847,3.437,21.676,3.437,7.618,0,14.795-1.17,21.156-3.252l5.965,18.637h60.137v-38.969h13.113c31.706,0,50.456-16.147,50.456-43.202,0-30.139-18.219-43.969-57.011-43.969Zm-93.816,82.587c-4.737,0-9.177-.828-13.006-2.275l12.866-40.593h.244l12.643,40.708c-3.801,1.349-8.138,2.16-12.746,2.16Zm96.199-23.324h-8.941v-32.711h8.941c11.927,0,21.437,3.961,21.437,16.139,0,12.602-9.51,16.572-21.437,16.572"/></svg>
+      <span><strong>S/4HANA Cloud Public Edition</strong><small>Maintenance Watch</small></span>
+    </a>
+    <nav class="tabs" aria-label="Parts of the site">
+      <a href="#watch" data-tab="watch" aria-current="page">Maintenance Watch</a>
+      <a href="#refresh" data-tab="refresh">System Refresh</a>
+    </nav>
+    <div class="mast-right">
+      <span class="meta">Sources checked <b id="sourceChecked">-</b> · Australia/Sydney</span>
+      <a class="btn" href="https://github.com/sap-cloud-lab/sap-maintenance-watch/actions/workflows/refresh-sap-watch.yml" target="_blank" rel="noreferrer">Manual refresh</a>
+      <a class="btn primary" href="SAP-S4HANA-Cloud-Maintenance-Watch.ics" download>Download .ics</a>
+    </div>
+  </div>
+</header>
 
-    <main>
-      <section class="overview" aria-labelledby="page-title">
-        <div class="overview-copy">
-          <p class="system-label">Australia/Sydney · APJ watch windows</p>
-          <h1 id="page-title">SAP S/4HANA Cloud Maintenance Watch</h1>
-          <p>
-            A single view of upcoming 2608 upgrades, hotfix windows, standard maintenance, and online software changes.
-          </p>
+<main class="wrap">
+
+<!-- ================= MAINTENANCE WATCH ================= -->
+<section class="part on" id="watch" data-part="watch" aria-labelledby="watch-title">
+  <div class="doc-title">
+    <h1 id="watch-title">SAP S/4HANA Cloud Public Edition, <span>Maintenance Watch <em id="mwHalfTitle"></em></span></h1>
+    <p>Upgrade and Maintenance Calendar · Australia/Sydney · click a day to see what SAP delivers</p>
+  </div>
+  <div class="toolbar"><p id="mwLine"></p><span class="sp"><button class="lnk" data-x="open">Expand all</button><button class="lnk" data-x="close">Collapse all</button></span></div>
+
+  <details class="sec" id="secCal" open>
+    <summary>Maintenance calendar <span class="sum" id="calSum"></span></summary>
+    <div class="body">
+      <div class="calbar">
+        <div class="seg" id="halfPick" role="tablist" aria-label="Half year"></div>
+        <div class="seg small" id="viewPick"><button aria-pressed="true" data-view="cal">Calendar</button><button aria-pressed="false" data-view="list">List</button></div>
+      </div>
+      <div class="split cal-split">
+        <div>
+          <div id="mwCal" class="hy"></div>
+          <div id="mwList" class="rows" hidden></div>
+          <p class="fn">* Windows as published by SAP for the 3-system landscape and tracked daily by this site. SAP may change them at any time without notice.</p>
         </div>
-        <div class="overview-panel" aria-label="Current schedule status">
-          <div>
-            <span class="metric-label">Next window</span>
-            <strong id="nextWindow">Loading schedule</strong>
+        <aside class="side">
+          <div class="legend-box">
+            <h3>Legend</h3>
+            <div class="li"><i class="tile upgrade">&#8679;</i><div><b>Upgrade</b>Release upgrade of Test, Development, Production and other tenants. Business downtime in the window.</div></div>
+            <div class="li"><i class="tile maintenance">&#128295;</i><div><b>Maintenance / hotfix</b>Monthly maintenance and hotfix collections (HFC). Click the block for the list of corrections.</div></div>
+            <div class="li"><i class="tile change">&#8635;</i><div><b>Online software change</b>Continuous delivery without downtime.</div></div>
+            <div class="li"><i class="tile prep">&#9881;</i><div><b>Technical prep</b>HANA preparation and release planning sessions.</div></div>
           </div>
-          <div>
-            <span class="metric-label">Calendar sync</span>
-            <strong>Outlook watch items active</strong>
-          </div>
-          <div>
-            <span class="metric-label">Source checked</span>
-            <strong id="sourceChecked">2026-06-25</strong>
+          <div class="detail" id="mwDetail" aria-live="polite"></div>
+        </aside>
+      </div>
+      <div id="mwChanges" class="changes">
+        <div class="chg-head">
+          <h3 id="chgTitle"></h3>
+          <div class="opts-bar">
+            <button type="button" class="btn" data-panel="cbc">Connect to CBC with Claude in Chrome</button>
+            <button type="button" class="btn" data-panel="upload">Upload scope items</button>
+            <span id="chgFilter"></span>
           </div>
         </div>
-      </section>
-
-      <section class="status-strip" aria-label="Schedule summary">
-        <article>
-          <span class="status-dot upgrade"></span>
-          <div>
-            <strong id="upgradeCount">0</strong>
-            <span>Upgrade windows</span>
-          </div>
-        </article>
-        <article>
-          <span class="status-dot maintenance"></span>
-          <div>
-            <strong id="maintenanceCount">0</strong>
-            <span>Maintenance / hotfix</span>
-          </div>
-        </article>
-        <article>
-          <span class="status-dot change"></span>
-          <div>
-            <strong id="changeCount">0</strong>
-            <span>Online software change</span>
-          </div>
-        </article>
-        <article>
-          <span class="status-dot prep"></span>
-          <div>
-            <strong id="prepCount">0</strong>
-            <span>Technical prep</span>
-          </div>
-        </article>
-      </section>
-
-      <section class="workspace" id="schedule">
-        <section class="schedule-panel" aria-labelledby="schedule-title">
-          <div class="panel-heading">
+        <div id="chgPanelCbc" class="panel" hidden>
+          <div class="two">
             <div>
-              <p class="system-label">Upcoming Watch Schedule</p>
-              <h2 id="schedule-title">Planned windows</h2>
+              <h4>Read the activated scope straight from your CBC tenant</h4>
+              <ol>
+                <li>Open SAP Central Business Configuration in Chrome and sign in to the tenant.</li>
+                <li>Open the Claude in Chrome side panel and paste the instructions below. It opens View Solution Scope for the Production tenant and reads every activated scope item with its line of business and country.</li>
+                <li>Paste the list it returns into the box on the right. The page keeps it in this browser only.</li>
+              </ol>
+              <button type="button" class="btn" id="copyCbcPrompt">Copy instructions for Claude in Chrome</button>
+              <p class="hint" style="margin-top:10px">A direct connection, where this page reads CBC itself, is the next step. Until then the instructions do the reading and you paste the result.</p>
             </div>
-            <div class="toolbar" aria-label="Schedule filters">
-              <label class="search-box">
-                <span>Search</span>
-                <input id="searchInput" type="search" placeholder="Filter by week, system, type" />
-              </label>
-              <div class="segmented" role="tablist" aria-label="Filter schedule by type">
-                <button class="active" type="button" data-filter="all">All</button>
-                <button type="button" data-filter="upgrade">Upgrade</button>
-                <button type="button" data-filter="maintenance">Maintenance</button>
-                <button type="button" data-filter="change">Change</button>
+            <div>
+              <h4>Paste what Claude in Chrome returned</h4>
+              <textarea id="cbcText" placeholder="Scope Item,Name,Line of Business,Country&#10;J58,Accounting and Financial Close,Finance,Australia&#10;..."></textarea>
+              <div class="acts" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn" id="cbcApply">Use this scope</button></div>
+            </div>
+          </div>
+        </div>
+        <div id="chgPanelUpload" class="panel" hidden>
+          <div class="two">
+            <div>
+              <h4>Upload the activated scope items</h4>
+              <p class="note">In SAP Central Business Configuration open <b>View Solution Scope</b> for the Production tenant and export the activated scope items (PDF, or a spreadsheet saved as CSV). Drop the file here. It is read in your browser and never uploaded anywhere.</p>
+              <div class="drop" id="drop">
+                <p><b>Drop the CBC export here</b><br><span class="hint">PDF, CSV or tab-separated. Or choose a file:</span></p>
+                <input type="file" id="scopeFile" accept=".pdf,.csv,.txt,.tsv">
+              </div>
+              <p class="hint" style="margin:10px 0 4px">Or paste scope item IDs, one per line or separated by commas, with your countries on a line such as "Countries: Australia, Brazil".</p>
+              <textarea id="scopeText" placeholder="J58&#10;J60&#10;BD9&#10;Countries: Australia, Brazil"></textarea>
+              <div class="acts" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+                <button type="button" class="btn" id="scopeApply">Use these scope items</button>
+                <button type="button" class="btn" id="scopeSample">Load a sample scope</button>
+                <button type="button" class="btn" id="scopeClear">Clear</button>
               </div>
             </div>
-          </div>
-          <div class="timeline" id="scheduleList" aria-live="polite"></div>
-        </section>
-
-        <aside class="detail-panel" aria-labelledby="detail-title">
-          <div class="panel-heading compact">
             <div>
-              <p class="system-label">Selected window</p>
-              <h2 id="detail-title">Details</h2>
+              <h4>Loaded scope <span class="hint" id="scopeMeta"></span></h4>
+              <div id="scopeStatus" class="status">Nothing loaded yet. The list below shows every change SAP delivered in the window.</div>
+              <div class="tscroll" style="max-height:360px"><table id="scopeTable"><thead><tr><th style="width:90px">Item</th><th>Name</th><th style="width:230px">Line of business</th></tr></thead><tbody></tbody></table></div>
+              <p class="hint" style="margin-top:10px">How relevance is decided: SAP files each hotfix correction under an application component (for example FI-LOC-SRF-AU). The component maps to a line of business or a country and is compared with your scope. Cross-application items (master data, platform, migration) are kept because they can touch anyone.</p>
             </div>
-            <span class="sync-pill">Tracked in Outlook</span>
-          </div>
-          <div id="detailContent" class="detail-content"></div>
-        </aside>
-      </section>
-
-      <section class="source-grid" id="sources" aria-label="SAP sources and reference image">
-        <div class="source-copy">
-          <p class="system-label">SAP source set</p>
-          <h2>Reference links</h2>
-          <p>
-            The daily 7:00 AM Australia/Sydney check watches SAP online and keeps the website and calendar feed aligned with changed planning dates.
-          </p>
-          <div class="source-actions">
-            <a
-              class="download-link"
-              href="SAP-S4HANA-Cloud-Maintenance-Watch.ics"
-              download="SAP-S4HANA-Cloud-Maintenance-Watch.ics"
-            >
-              Download calendar (.ics)
-            </a>
-            <a href="https://github.com/sap-cloud-lab/sap-maintenance-watch/actions/workflows/refresh-sap-watch.yml" target="_blank" rel="noreferrer">
-              Manual refresh run
-            </a>
-            <a href="https://www.sap.com/docs/download/2021/09/58ffa59e-f97d-0010-bca6-c68f7e60039b.pdf" target="_blank" rel="noreferrer">
-              SAP schedule PDF
-            </a>
-            <a href="https://me.sap.com/notes/3646210" target="_blank" rel="noreferrer">
-              SAP Note 3646210
-            </a>
-            <a href="https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/get-ready-for-the-2608-upgrade-of-the-sap-cloud-erp-public-edition/ba-p/14421165" target="_blank" rel="noreferrer">
-              2608 upgrade guidance
-            </a>
-            <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/ee9ee0ca4c3942068ea584d2f929b5b1/3ee2f812232c421dba6e02c3dc00d02f.html?locale=en-US&state=PRODUCTION&version=2602.12" target="_blank" rel="noreferrer">
-              2602.4 What's New
-            </a>
-            <a href="https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/sap-s-4hana-cloud-public-edition-2602-4-final-what-s-new-amp-product/ba-p/14413240" target="_blank" rel="noreferrer">
-              2602.4 final announcement
-            </a>
-            <a href="https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/preliminary-what-s-new-information-for-sap-s-4hana-cloud-public-edition/ba-p/14419769" target="_blank" rel="noreferrer">
-              Preliminary 2608 What's New
-            </a>
-            <a href="https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/release-assessment-and-scope-dependency-for-sap-s-4hana-cloud-public/ba-p/14410548" target="_blank" rel="noreferrer">
-              RASD 2026 updates
-            </a>
-            <a href="https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/register-now-for-the-2608-early-release-series/ba-p/14399772" target="_blank" rel="noreferrer">
-              2608 Early Release Series
-            </a>
-            <a href="https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/why-it-s-important-to-activate-new-apps-and-how-to-do-it-short-version/ba-p/14399282" target="_blank" rel="noreferrer">
-              IAM app activation
-            </a>
-            <a href="https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E6%BF%80%E6%B4%BB%E6%96%B0%E5%BA%94%E7%94%A8-iam-app-%E4%BB%A5%E5%8F%8A%E5%A6%82%E4%BD%95%E6%93%8D%E4%BD%9C-2608%E5%8D%87%E7%BA%A7%E5%89%8D%E5%BF%85%E7%9C%8B/ba-p/14415816" target="_blank" rel="noreferrer">
-              2608 IAM checklist
-            </a>
-            <a href="https://community.sap.com/t5/technology-blog-posts-by-sap/4-eyes-by-configuration-multi-processor-workflow-approvals-in-sap-s-4hana/ba-p/14426804" target="_blank" rel="noreferrer">
-              2608 workflow approvals
-            </a>
-            <a href="https://community.sap.com/t5/technology-blog-posts-by-sap/sap-btp-abap-environment-pre-upgrade-option-for-release-2608/ba-p/14417919" target="_blank" rel="noreferrer">
-              BTP ABAP 2608 pre-upgrade
-            </a>
-            <a href="https://community.sap.com/t5/technology-blog-posts-by-sap/what-s-new-in-the-explore-migration-objects-app-releases-2602-4-and-2608/ba-p/14410708" target="_blank" rel="noreferrer">
-              Explore Migration Objects 2608
-            </a>
-            <a href="https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/sap-preferred-success-join-our-sap-cloud-erp-2608-release-planning-session/ba-p/14396634" target="_blank" rel="noreferrer">
-              2608 APJ release planning
-            </a>
-            <a href="https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/asset-management-in-sap-s-4hana-cloud-public-edition-from-reactive/ba-p/14428230" target="_blank" rel="noreferrer">
-              Asset Management agents
-            </a>
-            <a href="https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/advanced-down-payment-processing-meets-milestone-billing-in-sap-s-4hana/ba-p/14422367" target="_blank" rel="noreferrer">
-              Down payment milestone billing
-            </a>
-            <a href="https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/project-billing-clarified-billing-relevance-for-revenue-and-sales-deduction/ba-p/14395847" target="_blank" rel="noreferrer">
-              Project Billing account check
-            </a>
-            <a href="https://community.sap.com/t5/financial-management-blog-posts-by-sap/workflow-based-treasury-business-partner-controls-across-the-treasury/ba-p/14415628" target="_blank" rel="noreferrer">
-              Treasury BP controls
-            </a>
-            <a href="https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/dynamic-fiscal-period-determination-in-ebrr-period-end-close-run/ba-p/14424187" target="_blank" rel="noreferrer">
-              EBRR fiscal period
-            </a>
-            <a href="https://community.sap.com/khhcw49343/rss/board?board.id=erp-blog-sap" target="_blank" rel="noreferrer">
-              ERP product feed
-            </a>
-            <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD" target="_blank" rel="noreferrer">
-              SAP Help 2608 preview
-            </a>
-            <a href="https://help.sap.com/crawler/PRODUCTION/SAP_EXTENSIBILITY_EXPLORER/SHIP/en-US" target="_blank" rel="noreferrer">
-              Extensibility Explorer
-            </a>
-            <a href="https://pages.community.sap.com/topics/s4hana-cloud/release-assessment" target="_blank" rel="noreferrer">
-              Release assessment
-            </a>
           </div>
         </div>
-        <figure class="source-image">
-          <img src="assets/sap-maintenance-calendar-page5.jpg" alt="SAP 2026 maintenance calendar source preview" />
-          <figcaption>SAP schedule source preview, current online document captured for the watch list.</figcaption>
-        </figure>
-      </section>
+        <div id="chgBody"></div>
+      </div>
+    </div>
+  </details>
 
-      <section class="calendar-note" id="calendar" aria-label="Calendar tracking">
+  <details class="sec" id="secSrc">
+    <summary>Sources and daily refresh <span class="sum" id="srcSum"></span></summary>
+    <div class="body">
+      <p class="note">A GitHub Actions job checks these SAP pages every morning (Australia/Sydney) and republishes the site and the calendar file when SAP changes a date or releases a hotfix collection.</p>
+      <div class="srcs" id="srcList"></div>
+      <div class="foot"><span>SAP, SAP S/4HANA and the SAP logo are trademarks or registered trademarks of SAP SE. This site is independent and not affiliated with SAP SE. Schedule data is transcribed from SAP's published documents and may change without notice.</span></div>
+    </div>
+  </details>
+</section>
+
+<!-- ================= SYSTEM REFRESH ================= -->
+<section class="part" id="refresh" data-part="refresh" aria-labelledby="refresh-title">
+  <div class="doc-title">
+    <h1 id="refresh-title">SAP S/4HANA Cloud Public Edition, <span>Test Data Refresh <em id="tdrHalfTitle"></em></span></h1>
+    <p>Test Data Refresh Calendar · a copy of your Production data into your Test tenant, delivered by SAP only on the slots below</p>
+  </div>
+  <div class="toolbar"><p id="tdrLine"></p><span class="sp"><button class="lnk" data-x="open">Expand all</button><button class="lnk" data-x="close">Collapse all</button></span></div>
+
+  <details class="sec" id="secTdrCal" open>
+    <summary>Test Data Refresh calendar <span class="sum" id="tdrCalSum"></span></summary>
+    <div class="body">
+      <div class="calbar"><div class="seg" id="tdrHalfPick" role="tablist" aria-label="Half year"></div></div>
+      <div class="split cal-split">
         <div>
-          <p class="system-label">Calendar behavior</p>
-          <h2>How the reminders behave</h2>
-          <p>
-            Events are created as free time, with reminders before the watch windows. Backup weekends are shown as all-day watch items.
-          </p>
+          <div id="tdrCal" class="hy"></div>
+          <p class="fn" id="tdrDisclaimer"></p>
         </div>
-        <div class="calendar-rules">
-          <span>Free calendar status</span>
-          <span>12-hour reminders</span>
-          <span>Import file ready</span>
-          <span>Weekly SAP refresh</span>
-        </div>
-        <a
-          class="calendar-download calendar-note-download"
-          href="SAP-S4HANA-Cloud-Maintenance-Watch.ics"
-          download="SAP-S4HANA-Cloud-Maintenance-Watch.ics"
-          aria-label="Download SAP S/4HANA Cloud maintenance watch calendar file"
-        >
-          Download .ics calendar
-        </a>
-      </section>
-    </main>
+        <aside class="side">
+          <div class="legend-box">
+            <h3>Legend</h3>
+            <div class="li"><i class="tile per">&#8987;</i><div><b>Release Upgrade Period</b>System release upgrade window. No TDR can run during this time.</div></div>
+            <div class="li"><i class="tile per">&#128295;</i><div><b>Maintenance Period</b>Planned system maintenance. No TDR can run during this time.</div></div>
+            <div class="li"><i class="tile tdr">&#10003;</i><div><b>TDR</b>TDRs normally start on a Monday. Some weeks have no slot or a later start due to SAP operational availability. The dates in this calendar are binding.</div></div>
+            <div class="li"><i class="tile tdr2"></i><div><b>TDR across month end</b>One TDR that runs into the next month is shown as a single connected block across both month columns.</div></div>
+          </div>
+          <div class="detail" id="tdrDetail" aria-live="polite"></div>
+        </aside>
+      </div>
+    </div>
+  </details>
 
-    <script src="data.js"></script>
-    <script src="script.js"></script>
-  </body>
+  <details class="sec" id="secHow">
+    <summary>How to request a refresh and deal with SAP <span class="sum">Six steps, from prerequisites to handover</span></summary>
+    <div class="body">
+      <p class="note">SAP's service process, as published in the SAP S/4HANA Cloud Public Edition Test Data Refresh deck for the 3-system landscape. Initiation is in your hands; the transfer and verification dates are agreed with SAP.</p>
+      <div class="flow">
+        <div class="phase init"><span>Initiation · one week to several weeks</span></div>
+        <div class="phase run"><span>Data Transfer and Verification · transport stop / suspend mode</span></div>
+        <div class="stp init"><em>1</em><b>Fulfil the service prerequisites</b><small>You</small><p>Number ranges in sync, Test has at least as many employees as Production, same software release and content version, Handle Your Extensions configured, no open transports in Test that are not in Production.</p></div>
+        <div class="stp init"><em>2</em><b>Request the TDR in SAP for Me</b><small>You</small><p>Create the service request at least 7 days before the slot. Pick the slot, source (Production) and target (Test), and whether personal data is depersonalised. You need an S-user that may create and display service requests.</p></div>
+        <div class="stp init"><em>3</em><b>SAP runs the readiness check</b><small>SAP</small><p>Run the <b>Check Your System Readiness</b> app yourself first and keep it green. SAP confirms the date only on a successful check; unresolved issues 24 hours before the start cancel the service and the slot is lost.</p></div>
+        <div class="stp run"><em>4</em><b>Data transfer</b><small>SAP · about 24 hours</small><p>Target data is deleted, Production data is selected, optionally depersonalised, and transferred. The Test tenant is unavailable. Keep Production quiet in the first hours of the transfer.</p></div>
+        <div class="stp run"><em>5</em><b>Customer verification and result confirmation</b><small>You · about 48 hours</small><p>Check the refreshed Test tenant, restore what the refresh does not carry (see "What is and is not copied"), then confirm the result in the service request.</p></div>
+        <div class="stp run"><em>6</em><b>Completion and handover</b><small>SAP</small><p>SAP closes the service request. Transports can resume. Every update and action item along the way is visible in the SAP for Me communication tab and is also emailed to your account.</p></div>
+      </div>
+      <div class="two" style="margin-top:18px">
+        <div class="card"><h4>Where to go</h4><ul>
+          <li><b>SAP for Me</b>, service request for Test Data Refresh: all communication with SAP happens there, no incident needed.</li>
+          <li><b>Check Your System Readiness</b> app in the Test tenant: run it before you request and again before the slot.</li>
+          <li><b>Handle Your Extensions</b> app: include the data of your cloud extensions in the refresh.</li>
+          <li>Problems with the request itself: open an incident on component <b>CA-DT-TDR</b>.</li>
+          <li>Reference: SAP Note 3070606, Test Data Refresh information note. The service is a separate subscription (3-system landscape SKU 8014269).</li>
+        </ul></div>
+        <div class="card"><h4>Dates that matter for a slot</h4><ul>
+          <li><b>Request by:</b> 7 days before the slot start. Later requests move to the next slot.</li>
+          <li><b>Final confirmation by:</b> the Wednesday before the slot start.</li>
+          <li><b>Readiness green by:</b> 24 hours before the slot start.</li>
+          <li><b>Test unavailable:</b> from the slot start, about 24 hours.</li>
+          <li><b>Verification:</b> the following 48 hours, then confirm the result.</li>
+        </ul><p class="hint">Pick a slot on the calendar and the planner below fills these dates in for you.</p></div>
+      </div>
+    </div>
+  </details>
+
+  <details class="sec" id="secPlan">
+    <summary>Plan your request <span class="sum" id="planSum">Pick a slot on the calendar</span></summary>
+    <div class="body">
+      <div class="steps">
+        <div>
+          <div class="step"><h4><em>1</em>Slot</h4><div class="opts" id="planSlots"></div></div>
+          <div class="step"><h4><em>2</em>Target tenant</h4><div class="opts" id="planTarget"><button class="opt" data-v="Test" aria-pressed="true">Test tenant<small>Standard target</small></button><button class="opt" data-v="Development" aria-pressed="false">Development tenant<small>Only where SAP allows it for your landscape</small></button></div></div>
+          <div class="step"><h4><em>3</em>Personal data</h4><div class="opts" id="planDep"><button class="opt" data-v="Depersonalised" aria-pressed="true">Depersonalise<small>Names, addresses, bank data replaced; amounts unchanged</small></button><button class="opt" data-v="As in Production" aria-pressed="false">Copy as is<small>Needs a documented business reason</small></button></div></div>
+          <div class="step"><h4><em>4</em>Prerequisites checklist</h4><div class="checks" id="planChecks"></div></div>
+        </div>
+        <aside class="summary" id="planOut"></aside>
+      </div>
+    </div>
+  </details>
+
+  <details class="sec" id="secScopeTdr">
+    <summary>What is and is not copied <span class="sum">Application data yes, users and configuration no</span></summary>
+    <div class="body two">
+      <div class="card"><h4>Copied from Production to Test</h4><ul><li>All master data and transactional data of the SAP S/4HANA Cloud system in scope.</li><li>Optional depersonalisation of business partners, customers, suppliers, addresses and bank data; financial amounts stay as they are.</li><li>Data of cloud extensions, when included through the Handle Your Extensions app.</li></ul></div>
+      <div class="card"><h4>Not copied, or stays as it is in Test</h4><ul><li>Business users, user master, employees and contingent workers, and their business partners. Roles and authorisations in Test are untouched.</li><li>Configuration and technical configuration are not refreshed. Cost centre and WBS approvers are restored from Test afterwards.</li><li>IDoc/EDI, Application Interface Framework, application log, SAP Office, generic object services, document management, chart of accounts, workflows and change documents.</li><li>Current settings such as posting periods are your responsibility to align after the refresh. Test automation scripts need adjusting.</li><li>Not recommended where the Test tenant has integrated SAP BTP apps through Master Data Integration. Professional services data is not refreshed properly.</li></ul></div>
+    </div>
+  </details>
+
+  <details class="sec" id="secTdrSrc">
+    <summary>Source documents <span class="sum">SAP, November 2026 schedule and 2602 service deck</span></summary>
+    <div class="body">
+      <div class="srcs" id="tdrSrcList"></div>
+    </div>
+  </details>
+</section>
+
+</main>
+
+<script src="data.js"></script>
+<script src="tdr.js"></script>
+<script src="scopemap.js"></script>
+<script src="script.js"></script>
+</body>
 </html>
