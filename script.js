@@ -287,7 +287,7 @@
   // scope loading
   function renderScope() {
     const tb = $("#scopeTable tbody");
-    if (!scope || !scope.items.length) { $("#scopeSum").textContent = "No scope loaded"; $("#scopeMeta").textContent = ""; tb.innerHTML = ""; $("#scopeStatus").className = "status"; $("#scopeStatus").textContent = 'Nothing loaded yet. Until then the hotfix table and the window details show every correction without a "your scope" mark.'; return; }
+    if (!scope || !scope.items.length) { $("#scopeMeta").textContent = ""; tb.innerHTML = ""; $("#scopeStatus").className = "status"; $("#scopeStatus").textContent = 'Nothing loaded yet. Until then the hotfix table and the window details show every correction without a "your scope" mark.'; return; }
     const hf = events.find((e) => e.hotfixCollection);
     const perArea = {}; if (hf) hf.hotfixCollection.corrections.forEach((c) => { const k = S.classify(c.component); const a = k.country ? "Localisation · " + S.countries[k.country] : k.area; perArea[a] = (perArea[a] || 0) + 1; });
     const cs = scope.countries.map((c) => S.countries[c]).join(", ") || "none given";
