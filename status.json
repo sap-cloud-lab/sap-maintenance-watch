@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-11-27T14:30:37.640Z",
-  "checkedAtSydney": "2026-11-28T01:30",
-  "runUrl": null,
+  "checkedAt": "2026-11-27T14:32:05.101Z",
+  "checkedAtSydney": "2026-11-28T01:32",
+  "runUrl": "https://github.com/sap-cloud-lab/sap-maintenance-watch/actions/runs/46016695893",
   "steps": {
     "whatsnew": "success",
     "sources": "success"
@@ -116,7 +116,7 @@
       "title": "sap-community-erp-rss-relevant-items",
       "status": "reachable",
       "httpStatus": 200,
-      "changed": true,
+      "changed": false,
       "lastChangedAt": null
     },
     {
@@ -124,7 +124,7 @@
       "title": "sap-help-2602-hfc12-search",
       "status": "reachable",
       "httpStatus": 200,
-      "changed": true,
+      "changed": false,
       "lastChangedAt": null
     },
     {
@@ -160,18 +160,5 @@
       "lastChangedAt": null
     }
   ],
-  "changesThisRun": [
-    {
-      "id": "sap-community-erp-rss-relevant-items",
-      "title": "SAP ERP Blog Posts by SAP RSS relevant items"
-    },
-    {
-      "id": "sap-help-2602-hfc12-search",
-      "title": "SAP Help 2602.4 / HFC12 search"
-    },
-    {
-      "id": "sap-for-me-secret-configuration",
-      "title": "SAP for Me secret configuration changed"
-    }
-  ]
+  "changesThisRun": []
 }
