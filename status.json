@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-11-27T14:32:05.101Z",
-  "checkedAtSydney": "2026-11-28T01:32",
-  "runUrl": "https://github.com/sap-cloud-lab/sap-maintenance-watch/actions/runs/46016695893",
+  "checkedAt": "2026-11-28T02:34:26.825Z",
+  "checkedAtSydney": "2026-11-28T13:34",
+  "runUrl": "https://github.com/sap-cloud-lab/sap-maintenance-watch/actions/runs/46098693523",
   "steps": {
     "whatsnew": "success",
     "sources": "success"
@@ -124,7 +124,7 @@
       "title": "sap-help-2602-hfc12-search",
       "status": "reachable",
       "httpStatus": 200,
-      "changed": false,
+      "changed": true,
       "lastChangedAt": null
     },
     {
@@ -160,5 +160,10 @@
       "lastChangedAt": null
     }
   ],
-  "changesThisRun": []
+  "changesThisRun": [
+    {
+      "id": "sap-help-2602-hfc12-search",
+      "title": "SAP Help 2602.4 / HFC12 search"
+    }
+  ]
 }
