@@ -1,14 +1,14 @@
 {
-  "checkedAt": "2026-12-01T09:20:07.111Z",
-  "checkedAtSydney": "2026-12-01T20:20",
-  "runUrl": "https://github.com/sap-cloud-lab/sap-maintenance-watch/actions/runs/46615328734",
+  "checkedAt": "2026-12-02T16:00:27.643Z",
+  "checkedAtSydney": "2026-12-03T03:00",
+  "runUrl": "https://github.com/sap-cloud-lab/sap-maintenance-watch/actions/runs/46921412303",
   "steps": {
     "whatsnew": "success",
     "sources": "success"
   },
   "whatsnew": {
-    "fetchedAt": "2026-11-22T19:33:39.738Z",
-    "entries": 2076,
+    "fetchedAt": "2026-12-02T16:00:23.794Z",
+    "entries": 2079,
     "levels": [
       {
         "version": "2608.3 (HFC6)",
@@ -32,7 +32,7 @@
       },
       {
         "version": "2608",
-        "count": 707,
+        "count": 710,
         "validAsOf": "2026-07-15"
       },
       {
