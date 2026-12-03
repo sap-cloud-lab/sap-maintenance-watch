@@ -1,15 +1,20 @@
 {
-  "checkedAt": "2026-12-02T16:00:27.643Z",
-  "checkedAtSydney": "2026-12-03T03:00",
-  "runUrl": "https://github.com/sap-cloud-lab/sap-maintenance-watch/actions/runs/46921412303",
+  "checkedAt": "2026-12-03T20:30:01.921Z",
+  "checkedAtSydney": "2026-12-04T07:30",
+  "runUrl": "https://github.com/sap-cloud-lab/sap-maintenance-watch/actions/runs/47196488016",
   "steps": {
     "whatsnew": "success",
     "sources": "success"
   },
   "whatsnew": {
-    "fetchedAt": "2026-12-02T16:00:23.794Z",
-    "entries": 2079,
+    "fetchedAt": "2026-12-03T20:29:55.875Z",
+    "entries": 2179,
     "levels": [
+      {
+        "version": "2608.4 (HFC7)",
+        "count": 100,
+        "validAsOf": "2026-11-26"
+      },
       {
         "version": "2608.3 (HFC6)",
         "count": 109,
@@ -148,7 +153,7 @@
       "title": "sap-help-whats-new-config",
       "status": "reachable",
       "httpStatus": 200,
-      "changed": false,
+      "changed": true,
       "lastChangedAt": null
     },
     {
@@ -168,6 +173,10 @@
     {
       "id": "sap-help-2602-hfc12-search",
       "title": "SAP Help 2602.4 / HFC12 search"
+    },
+    {
+      "id": "sap-help-whats-new-config",
+      "title": "SAP What's New Viewer levels (S/4HANA Cloud Public Edition)"
     }
   ]
 }

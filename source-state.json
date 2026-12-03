@@ -1,6 +1,6 @@
 {
   "monitorId": "sap-s-4hana-cloud-maintenance-watch",
-  "lastCheckedAt": "2026-12-03T03:00:23+11:00",
+  "lastCheckedAt": "2026-12-04T07:29:55+11:00",
   "timezone": "Australia/Sydney",
   "sources": [
     {
@@ -575,9 +575,9 @@
   "automation": {
     "id": "sap-s-4hana-cloud-maintenance-watch",
     "runner": "github-actions",
-    "lastRunAt": "2026-12-03T03:00:23+11:00",
+    "lastRunAt": "2026-12-04T07:29:55+11:00",
     "lastRunRecordedBecause": "tracked-source-change",
-    "lastMaterialChangeAt": "2026-12-03T03:00:23+11:00",
+    "lastMaterialChangeAt": "2026-12-04T07:29:55+11:00",
     "trackedSources": [
       {
         "id": "sap-help-extensibility-explorer",
@@ -590,7 +590,7 @@
         "fingerprintMethod": "Cleaned visible text",
         "initialized": false,
         "changed": false,
-        "observedAt": "2026-12-03T03:00:23+11:00",
+        "observedAt": "2026-12-04T07:29:55+11:00",
         "lastChangedAt": "2026-08-24T07:22:36+10:00"
       },
       {
@@ -600,12 +600,12 @@
         "status": "reachable",
         "httpStatus": 200,
         "finalUrl": "https://community.sap.com/khhcw49343/rss/board?board.id=erp-blog-sap",
-        "fingerprintSha256": "D9C8D66DC94350AA0A77DBDF877DDDB31961281B61637A2221E3286AFB1350B6",
+        "fingerprintSha256": "E3847BCEA980EF3020E09D7E119BC80FD63C25B369514B39147C3E990E59DB23",
         "fingerprintMethod": "Relevant RSS items: title, link, pubDate, and description hash",
         "initialized": false,
         "changed": true,
-        "observedAt": "2026-12-03T03:00:23+11:00",
-        "lastChangedAt": "2026-12-03T03:00:23+11:00"
+        "observedAt": "2026-12-04T07:29:55+11:00",
+        "lastChangedAt": "2026-12-04T07:29:55+11:00"
       },
       {
         "id": "sap-help-2602-hfc12-search",
@@ -614,12 +614,12 @@
         "status": "reachable",
         "httpStatus": 200,
         "finalUrl": "https://help.sap.com/http.svc/elasticsearch?q=SAP%20S%2F4HANA%20Cloud%20Public%20Edition%202602.4%20HFC12&area=content&advancedSearch=0&excludeNotSearchable=1&language=en-US&state=PRODUCTION&transtype=standard,html,pdf,others&to=100",
-        "fingerprintSha256": "F361C24FB231D5D66414C1293F15622E7836C29717B32A53B9B22C15A5CEBF93",
+        "fingerprintSha256": "BBF1347F1179F42E1ED75E1299ED1F016E57810D26251FD7FBCDAF79F3BCE574",
         "fingerprintMethod": "Canonical SAP Help search rows",
         "initialized": false,
         "changed": true,
-        "observedAt": "2026-12-03T03:00:23+11:00",
-        "lastChangedAt": "2026-12-03T03:00:23+11:00"
+        "observedAt": "2026-12-04T07:29:55+11:00",
+        "lastChangedAt": "2026-12-04T07:29:55+11:00"
       },
       {
         "id": "sap-community-2608-upgrade-guidance",
@@ -629,10 +629,10 @@
         "httpStatus": 403,
         "finalUrl": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/get-ready-for-the-2608-upgrade-of-the-sap-cloud-erp-public-edition/ba-p/14421165",
         "fingerprintSha256": "A263E002A0563FD57898F230052ADCA74C3FF8F6BF5E3EC84F1CA1AD29079126",
-        "fingerprintMethod": "Presence of stable 2608 upgrade-window signals (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run)",
+        "fingerprintMethod": "Presence of stable 2608 upgrade-window signals (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run)",
         "initialized": false,
         "changed": false,
-        "observedAt": "2026-12-03T03:00:23+11:00",
+        "observedAt": "2026-12-04T07:29:55+11:00",
         "lastChangedAt": "2026-07-04T07:01:43+10:00"
       },
       {
@@ -646,7 +646,7 @@
         "fingerprintMethod": "Cleaned visible text",
         "initialized": false,
         "changed": false,
-        "observedAt": "2026-12-03T03:00:23+11:00",
+        "observedAt": "2026-12-04T07:29:55+11:00",
         "lastChangedAt": null
       },
       {
@@ -656,12 +656,12 @@
         "status": "reachable",
         "httpStatus": 200,
         "finalUrl": "https://help.sap.com/http.svc/whatsnewconfig?loio=7d3d11840a6543329e72391cf4d48e2d&version=1&language=en-US&state=PRODUCTION",
-        "fingerprintSha256": "FFA0C8A0CAA83A49B58AB95129B1921AA35D85B543B4A76E6E5E20135C25CA92",
+        "fingerprintSha256": "35338CC0C6B3ABFFFD840036F7CFF380F58735B2A30EBC33170B9D9293139384",
         "fingerprintMethod": "List of What's New version levels",
         "initialized": false,
-        "changed": false,
-        "observedAt": "2026-12-03T03:00:23+11:00",
-        "lastChangedAt": null
+        "changed": true,
+        "observedAt": "2026-12-04T07:29:55+11:00",
+        "lastChangedAt": "2026-12-04T07:29:55+11:00"
       },
       {
         "id": "sap-for-me-note-3646210-login-gate",
@@ -674,7 +674,7 @@
         "fingerprintMethod": "SAP for Me login-gate status, final URL, and body hash",
         "initialized": false,
         "changed": false,
-        "observedAt": "2026-12-03T03:00:23+11:00",
+        "observedAt": "2026-12-04T07:29:55+11:00",
         "lastChangedAt": "2026-07-01T22:50:41+10:00"
       }
     ],
@@ -687,22 +687,29 @@
       ],
       "loginAttempted": false,
       "lastCheckStatus": "SAP S-user secrets are not configured. Public-source checks still run.",
-      "observedAt": "2026-12-03T03:00:23+11:00"
+      "observedAt": "2026-12-04T07:29:55+11:00"
     },
     "changes": [
       {
         "id": "sap-community-erp-rss-relevant-items",
         "title": "SAP ERP Blog Posts by SAP RSS relevant items",
-        "previousFingerprintSha256": "31F1195116915C53D5D69144A46DB3A5161A5CAD30C049371DE97CCDC795A8C4",
-        "currentFingerprintSha256": "D9C8D66DC94350AA0A77DBDF877DDDB31961281B61637A2221E3286AFB1350B6",
-        "observedAt": "2026-12-03T03:00:23+11:00"
+        "previousFingerprintSha256": "D9C8D66DC94350AA0A77DBDF877DDDB31961281B61637A2221E3286AFB1350B6",
+        "currentFingerprintSha256": "E3847BCEA980EF3020E09D7E119BC80FD63C25B369514B39147C3E990E59DB23",
+        "observedAt": "2026-12-04T07:29:55+11:00"
       },
       {
         "id": "sap-help-2602-hfc12-search",
         "title": "SAP Help 2602.4 / HFC12 search",
-        "previousFingerprintSha256": "85E15927C43016A2B8B5D668EA207CE5D8A0760607E85DCAC01703657A95EC44",
-        "currentFingerprintSha256": "F361C24FB231D5D66414C1293F15622E7836C29717B32A53B9B22C15A5CEBF93",
-        "observedAt": "2026-12-03T03:00:23+11:00"
+        "previousFingerprintSha256": "F361C24FB231D5D66414C1293F15622E7836C29717B32A53B9B22C15A5CEBF93",
+        "currentFingerprintSha256": "BBF1347F1179F42E1ED75E1299ED1F016E57810D26251FD7FBCDAF79F3BCE574",
+        "observedAt": "2026-12-04T07:29:55+11:00"
+      },
+      {
+        "id": "sap-help-whats-new-config",
+        "title": "SAP What's New Viewer levels (S/4HANA Cloud Public Edition)",
+        "previousFingerprintSha256": "FFA0C8A0CAA83A49B58AB95129B1921AA35D85B543B4A76E6E5E20135C25CA92",
+        "currentFingerprintSha256": "35338CC0C6B3ABFFFD840036F7CFF380F58735B2A30EBC33170B9D9293139384",
+        "observedAt": "2026-12-04T07:29:55+11:00"
       }
     ]
   }
