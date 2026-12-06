@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-05T02:22:12.927Z",
-  "checkedAtSydney": "2026-12-05T13:22",
-  "runUrl": "https://github.com/sap-cloud-lab/sap-maintenance-watch/actions/runs/47467063526",
+  "checkedAt": "2026-12-06T01:34:24.945Z",
+  "checkedAtSydney": "2026-12-06T12:34",
+  "runUrl": "https://github.com/sap-cloud-lab/sap-maintenance-watch/actions/runs/47593716363",
   "steps": {
     "whatsnew": "success",
     "sources": "success"
