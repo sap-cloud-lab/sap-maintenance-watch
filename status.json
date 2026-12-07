@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-06T01:34:24.945Z",
-  "checkedAtSydney": "2026-12-06T12:34",
-  "runUrl": "https://github.com/sap-cloud-lab/sap-maintenance-watch/actions/runs/47593716363",
+  "checkedAt": "2026-12-07T01:48:55.592Z",
+  "checkedAtSydney": "2026-12-07T12:48",
+  "runUrl": "https://github.com/sap-cloud-lab/sap-maintenance-watch/actions/runs/47731392461",
   "steps": {
     "whatsnew": "success",
     "sources": "success"
@@ -129,7 +129,7 @@
       "title": "sap-help-2602-hfc12-search",
       "status": "reachable",
       "httpStatus": 200,
-      "changed": true,
+      "changed": false,
       "lastChangedAt": null
     },
     {
@@ -169,10 +169,6 @@
     {
       "id": "sap-community-erp-rss-relevant-items",
       "title": "SAP ERP Blog Posts by SAP RSS relevant items"
-    },
-    {
-      "id": "sap-help-2602-hfc12-search",
-      "title": "SAP Help 2602.4 / HFC12 search"
     }
   ]
 }
