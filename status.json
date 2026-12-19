@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-18T23:28:16.815Z",
-  "checkedAtSydney": "2026-12-19T10:28",
-  "runUrl": "https://github.com/sap-cloud-lab/sap-maintenance-watch/actions/runs/50410402237",
+  "checkedAt": "2026-12-19T22:52:49.928Z",
+  "checkedAtSydney": "2026-12-20T09:52",
+  "runUrl": "https://github.com/sap-cloud-lab/sap-maintenance-watch/actions/runs/50550284590",
   "steps": {
     "whatsnew": "success",
     "sources": "success"
@@ -121,7 +121,7 @@
       "title": "sap-community-erp-rss-relevant-items",
       "status": "reachable",
       "httpStatus": 200,
-      "changed": true,
+      "changed": false,
       "lastChangedAt": null
     },
     {
@@ -165,10 +165,5 @@
       "lastChangedAt": null
     }
   ],
-  "changesThisRun": [
-    {
-      "id": "sap-community-erp-rss-relevant-items",
-      "title": "SAP ERP Blog Posts by SAP RSS relevant items"
-    }
-  ]
+  "changesThisRun": []
 }
