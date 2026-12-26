@@ -1,6 +1,6 @@
 {
   "monitorId": "sap-s-4hana-cloud-maintenance-watch",
-  "lastCheckedAt": "2026-12-26T10:48:43+11:00",
+  "lastCheckedAt": "2026-12-27T10:29:19+11:00",
   "timezone": "Australia/Sydney",
   "sources": [
     {
@@ -575,9 +575,9 @@
   "automation": {
     "id": "sap-s-4hana-cloud-maintenance-watch",
     "runner": "github-actions",
-    "lastRunAt": "2026-12-26T10:48:43+11:00",
+    "lastRunAt": "2026-12-27T10:29:19+11:00",
     "lastRunRecordedBecause": "tracked-source-change",
-    "lastMaterialChangeAt": "2026-12-26T10:48:43+11:00",
+    "lastMaterialChangeAt": "2026-12-27T10:29:19+11:00",
     "trackedSources": [
       {
         "id": "sap-help-extensibility-explorer",
@@ -590,7 +590,7 @@
         "fingerprintMethod": "Cleaned visible text",
         "initialized": false,
         "changed": false,
-        "observedAt": "2026-12-26T10:48:43+11:00",
+        "observedAt": "2026-12-27T10:29:19+11:00",
         "lastChangedAt": "2026-08-24T07:22:36+10:00"
       },
       {
@@ -600,12 +600,12 @@
         "status": "reachable",
         "httpStatus": 200,
         "finalUrl": "https://community.sap.com/khhcw49343/rss/board?board.id=erp-blog-sap",
-        "fingerprintSha256": "00415571073EF68FF1A152B3BEA662E60DE40DD620BD0C23B0E5F8D7A66FE01A",
+        "fingerprintSha256": "4E5CAB9CB3419C757962A0408FB9B54224525441C9EB47EB147403369217A7D5",
         "fingerprintMethod": "Relevant RSS items: title, link, pubDate, and description hash",
         "initialized": false,
-        "changed": false,
-        "observedAt": "2026-12-26T10:48:43+11:00",
-        "lastChangedAt": "2026-12-24T11:05:31+11:00"
+        "changed": true,
+        "observedAt": "2026-12-27T10:29:19+11:00",
+        "lastChangedAt": "2026-12-27T10:29:19+11:00"
       },
       {
         "id": "sap-help-2602-hfc12-search",
@@ -617,8 +617,8 @@
         "fingerprintSha256": "39F2427C79598D7368F9641F49F8DCAB75B87448AD934CD45F6C94636FBA0584",
         "fingerprintMethod": "Canonical SAP Help search rows",
         "initialized": false,
-        "changed": true,
-        "observedAt": "2026-12-26T10:48:43+11:00",
+        "changed": false,
+        "observedAt": "2026-12-27T10:29:19+11:00",
         "lastChangedAt": "2026-12-26T10:48:43+11:00"
       },
       {
@@ -629,10 +629,10 @@
         "httpStatus": 403,
         "finalUrl": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/get-ready-for-the-2608-upgrade-of-the-sap-cloud-erp-public-edition/ba-p/14421165",
         "fingerprintSha256": "A263E002A0563FD57898F230052ADCA74C3FF8F6BF5E3EC84F1CA1AD29079126",
-        "fingerprintMethod": "Presence of stable 2608 upgrade-window signals (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run)",
+        "fingerprintMethod": "Presence of stable 2608 upgrade-window signals (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run) (kept, source unreachable this run)",
         "initialized": false,
         "changed": false,
-        "observedAt": "2026-12-26T10:48:43+11:00",
+        "observedAt": "2026-12-27T10:29:19+11:00",
         "lastChangedAt": "2026-07-04T07:01:43+10:00"
       },
       {
@@ -646,7 +646,7 @@
         "fingerprintMethod": "Cleaned visible text",
         "initialized": false,
         "changed": false,
-        "observedAt": "2026-12-26T10:48:43+11:00",
+        "observedAt": "2026-12-27T10:29:19+11:00",
         "lastChangedAt": null
       },
       {
@@ -660,7 +660,7 @@
         "fingerprintMethod": "List of What's New version levels",
         "initialized": false,
         "changed": false,
-        "observedAt": "2026-12-26T10:48:43+11:00",
+        "observedAt": "2026-12-27T10:29:19+11:00",
         "lastChangedAt": "2026-12-04T07:29:55+11:00"
       },
       {
@@ -674,7 +674,7 @@
         "fingerprintMethod": "SAP for Me login-gate status, final URL, and body hash",
         "initialized": false,
         "changed": false,
-        "observedAt": "2026-12-26T10:48:43+11:00",
+        "observedAt": "2026-12-27T10:29:19+11:00",
         "lastChangedAt": "2026-07-01T22:50:41+10:00"
       }
     ],
@@ -687,15 +687,15 @@
       ],
       "loginAttempted": false,
       "lastCheckStatus": "SAP S-user secrets are not configured. Public-source checks still run.",
-      "observedAt": "2026-12-26T10:48:43+11:00"
+      "observedAt": "2026-12-27T10:29:19+11:00"
     },
     "changes": [
       {
-        "id": "sap-help-2602-hfc12-search",
-        "title": "SAP Help 2602.4 / HFC12 search",
-        "previousFingerprintSha256": "5C921B80DD4168D6DAE1706B6CCE62C8CFB7C949AE7A2E25CE86ED70318EB3F1",
-        "currentFingerprintSha256": "39F2427C79598D7368F9641F49F8DCAB75B87448AD934CD45F6C94636FBA0584",
-        "observedAt": "2026-12-26T10:48:43+11:00"
+        "id": "sap-community-erp-rss-relevant-items",
+        "title": "SAP ERP Blog Posts by SAP RSS relevant items",
+        "previousFingerprintSha256": "00415571073EF68FF1A152B3BEA662E60DE40DD620BD0C23B0E5F8D7A66FE01A",
+        "currentFingerprintSha256": "4E5CAB9CB3419C757962A0408FB9B54224525441C9EB47EB147403369217A7D5",
+        "observedAt": "2026-12-27T10:29:19+11:00"
       }
     ]
   }
